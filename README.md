@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js App Router template
 
-## Getting Started
+A Next.js 16 starter with React 19, TypeScript, Tailwind CSS and pnpm. Edit `src/app/page.tsx` to change the homepage. Shared layout and metadata live in `src/app/layout.tsx`. The Geist fonts are bundled with the project dependencies.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Use Node.js 24 or later and the pnpm version pinned in `package.json`. If you need to install pnpm, run `npm install --global "$(node -p "require('./package.json').packageManager")"` from the checkout.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>. Validate and start a production build with these commands.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+pnpm lint
+pnpm typecheck
+pnpm build
+pnpm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Apple Container on macOS
 
-## Learn More
+Install [Apple Container](https://github.com/apple/container) on an Apple silicon Mac with macOS 26 or later. Set `CONTAINER_APP_ROOT` to an existing directory on the mounted volume where you want the runtime to store images and build caches. If your existing Apple Container service already uses an external disk, use the application data root shown by `container system status`.
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+# Example for a mounted volume named TeachWiseContainers
+export CONTAINER_APP_ROOT="/Volumes/TeachWiseContainers/runtime"
+HOST_PORT=3310 pnpm container:start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For a container-only checkout, `HOST_PORT=3310 bash scripts/apple-container.sh` also builds and runs the app without installing Node.js dependencies on the Mac.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open <http://localhost:3310>. The app listens on port 3000 inside the container. Choose a different `HOST_PORT` for each simultaneous project. It defaults to 3000. The script starts the service if necessary and checks the active storage directory before building. It tags each checkout separately. Use Ctrl+C to stop the foreground server.
 
-## Deploy on Vercel
+## Docker
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The same Dockerfile builds a non-root standalone production server with the app, public assets and Next.js static files.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+docker build -t nextjs-template .
+docker run --rm -p 127.0.0.1:3310:3000 nextjs-template
+```

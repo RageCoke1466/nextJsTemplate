@@ -1,0 +1,13 @@
+.git
+.husky
+node_modules
+.next
+out
+build
+coverage
+.pnpm-store
+**/.env*
+**/*.pem
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
